@@ -1,18 +1,13 @@
 <h1 align="center">Food Data Central MCP Server</h1>
 
-<p align="center">
-  <img src="public/Mem0AndMCP.png" alt="Food Data Central MCP Server" width="600">
-</p>
-
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for accessing the USDA's FoodData Central database. This server provides AI agents with the ability to search for foods, get detailed nutritional information, and access comprehensive food data from the USDA's database.
-
-Use this as a reference point to build your own MCP servers, or give this as an example to an AI coding assistant and tell it to follow this example for structure and code correctness!
 
 ## Overview
 
-This project demonstrates how to build an MCP server that enables AI agents to access the USDA FoodData Central API. It allows searching for foods, retrieving detailed nutritional information, and accessing comprehensive food data through semantic search and structured queries.
+This project demonstrates how to build an MCP server that enables AI agents to access the USDA FoodData Central API. It allows searching for foods, retrieving detailed nutritional information, and accessing comprehensive food data through keyword search and structured queries.
 
-The implementation follows the best practices laid out by Anthropic for building MCP servers, allowing seamless integration with any MCP-compatible client.
+This project is based on Cole Medin's excellent [MCP-Mem0 project](https://github.com/coleam00/mcp-mem0) and jlfwong's [Food Data Central MCP Server](https://github.com/jlfwong/food-data-central-mcp-server).
+
 
 ## Features
 
@@ -39,21 +34,26 @@ The server provides three essential food data access tools:
 
 2. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/food-data-central-mcp.git
+   git clone https://github.com/FelipeAdachi/mcp-food-data-central.git
    cd food-data-central-mcp
    ```
 
-3. Install dependencies:
+3. Create a virtual environment:
+   ```bash
+   uv venv
+   ```
+
+4. Install dependencies:
    ```bash
    uv pip install -e .
    ```
 
-4. Create a `.env` file based on `env.example`:
+5. Create a `.env` file based on `env.example`:
    ```bash
    cp env.example .env
    ```
 
-5. Configure your environment variables in the `.env` file (see Configuration section)
+6. Configure your environment variables in the `.env` file (see Configuration section)
 
 ### Using Docker (Recommended)
 
