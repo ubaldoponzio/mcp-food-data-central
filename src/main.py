@@ -1,4 +1,4 @@
-from mcp.server.fastmcp import FastMCP, Context
+from fastmcp import FastMCP, Context
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
@@ -41,11 +41,8 @@ async def fdc_lifespan(server: FastMCP) -> AsyncIterator[FoodDataContext]:
 # Initialize FastMCP server with the Food Data Central API client as context
 mcp = FastMCP(
     "food-data-central-mcp",
-    description="MCP server for accessing USDA's FoodData Central database",
+    instructions="MCP server for accessing USDA's FoodData Central database",
     lifespan=fdc_lifespan,
-    host=os.getenv("HOST", "0.0.0.0"),
-    port=int(os.getenv("PORT", "8050")),
-    startup_delay=0.1  # Add a small delay to mitigate race conditions
 )
 
 @mcp.tool()
@@ -157,10 +154,14 @@ async def get_multiple_foods(
         return f"Error getting multiple foods: {str(e)}"
 
 async def main():
-    transport = os.getenv("TRANSPORT", "sse")
-    if transport == 'sse':
-        # Run the MCP server with SSE transport
-        await mcp.run_sse_async()
+    transport = os.getenv("TRANSPORT", "streamable-http")
+    if transport in ['sse', 'streamable-http']:
+        # Run the MCP server with HTTP transport (sse is deprecated but still supported)
+        await mcp.run_http_async(
+            transport=transport,
+            host=os.getenv("HOST", "0.0.0.0"),
+            port=int(os.getenv("PORT", "8050"))
+        )
     else:
         # Run the MCP server with stdio transport
         await mcp.run_stdio_async()
